@@ -21,7 +21,7 @@ const waveFlagScaled = keyframes`
   }
 `
 
-const scrolled = props =>
+const scrolled = (props) =>
   props.scrolled
     ? css`
         transform: scale(0.875);
@@ -33,8 +33,8 @@ const scrolled = props =>
       `
     : undefined
 
-const Base = styled(Link) <{ uwu?: boolean }>`
-  background-image: ${props =>
+const Base = styled(Link)<{ uwu?: boolean }>`
+  background-image: ${(props) =>
     props.uwu
       ? 'url(/stickers/hack-club-anime.png)'
       : 'url(https://assets.hackclub.com/flag-orpheus-top.svg)'};
@@ -61,6 +61,6 @@ const Base = styled(Link) <{ uwu?: boolean }>`
   ${scrolled};
 `
 
-const Flag = props => <Base href="/" title="Homepage" {...props} />
+const Flag = (props) => <Base href="/" title="Homepage" {...props} />
 
 export default Flag

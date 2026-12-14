@@ -5,15 +5,15 @@ import theme from '../lib/theme'
 import { ThemeUIProvider } from 'theme-ui'
 import { Provider as BalancerProvider } from 'react-wrap-balancer'
 
-import { phantomSans, shantellSans, zarathustra } from "../lib/fonts"
-import "../styles/global.css"
+import { phantomSans, shantellSans, zarathustra } from '../lib/fonts'
+import '../styles/global.css'
 import { useEffect, useState } from 'react'
 import NextButton from '../components/nextButton'
-import { getEmailQueryParam } from "../lib/getEmailQueryParam"
+import { getEmailQueryParam } from '../lib/getEmailQueryParam'
 import { usePathname } from 'next/navigation'
 
 const App = ({ Component, pageProps }) => {
-  const [email, setEmail] = useState("")
+  const [email, setEmail] = useState('')
   useEffect(() => {
     setEmail(getEmailQueryParam())
   }, [])
@@ -21,53 +21,56 @@ const App = ({ Component, pageProps }) => {
   const [overflow, setOverflow] = useState(false)
   useEffect(() => {
     const code = () => {
-      if (window.innerHeight + window.scrollY + 120 >= document.documentElement.scrollHeight) {
+      if (
+        window.innerHeight + window.scrollY + 120 >=
+        document.documentElement.scrollHeight
+      ) {
         setOverflow(false)
       } else {
         setOverflow(true)
       }
     }
-    const w = new ResizeObserver(code);
+    const w = new ResizeObserver(code)
 
     w.observe(document.body)
-    window.addEventListener("scroll", code)
+    window.addEventListener('scroll', code)
 
     return () => {
       w.disconnect()
-      window.removeEventListener("scroll", code)
+      window.removeEventListener('scroll', code)
     }
   }, [])
 
   const path = usePathname()
   let mainStyle = undefined
-  if (path.includes("slides")) {
+  if (path.includes('slides')) {
     mainStyle = {
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      gap: "2rem",
-      padding: "2rem",
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      gap: '2rem',
+      padding: '2rem',
 
       backgroundImage:
-        "radial-gradient(rgb(29, 29, 37) 22.8%, transparent 22.8%), radial-gradient(rgb(29, 29, 37) 22.8%, transparent 22.8%)",
-      backgroundPosition: "0px 0px, 32px 32px",
-      backgroundSize: "64px 64px",
-      backgroundColor: "rgb(23, 23, 29)",
+        'radial-gradient(rgb(29, 29, 37) 22.8%, transparent 22.8%), radial-gradient(rgb(29, 29, 37) 22.8%, transparent 22.8%)',
+      backgroundPosition: '0px 0px, 32px 32px',
+      backgroundSize: '64px 64px',
+      backgroundColor: 'rgb(23, 23, 29)',
 
       minHeight: '100vh',
-      width: "100vw",
-      maxWidth: "100%"
+      width: '100vw',
+      maxWidth: '100%'
     }
   } else {
     mainStyle = {
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      backgroundColor: "rgb(23, 23, 29)",
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      backgroundColor: 'rgb(23, 23, 29)',
 
       minHeight: '100vh',
-      width: "100vw",
-      maxWidth: "100%"
+      width: '100vw',
+      maxWidth: '100%'
     }
   }
 
@@ -81,16 +84,32 @@ const App = ({ Component, pageProps }) => {
             content="7zE7h5foPaxIcnv5Frq6BkcUb9-3UzVc8q3P_cexf9I"
           />
           {/* Look. This fixes whatever the heck I was dealing with. I don't know why NextJS didn't add this to begin with but I'm just happy it's over */}
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+          />
         </Meta>
         <BalancerProvider>
-          <main className={`${phantomSans.variable} ${shantellSans.variable} ${zarathustra.variable}`} style={mainStyle}>
+          <main
+            className={`${phantomSans.variable} ${shantellSans.variable} ${zarathustra.variable}`}
+            style={mainStyle}
+          >
             <Component {...pageProps} />
-            {(overflow && path.includes("slides")) ? <><svg className="animated-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-              fill="currentColor" viewBox="0 0 24 24" >
-              { /* <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free--> */}
-              <path d="M19 7H5c-.37 0-.71.21-.89.54a1 1 0 0 0 .07 1.04l7 10a.997.997 0 0 0 1.64 0l7-10c.21-.31.24-.7.07-1.04A1 1 0 0 0 19 7m-7 9.26L6.92 9h10.16z"></path>
-            </svg></> : undefined}
+            {overflow && path.includes('slides') ? (
+              <>
+                <svg
+                  className="animated-arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  {/* <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free--> */}
+                  <path d="M19 7H5c-.37 0-.71.21-.89.54a1 1 0 0 0 .07 1.04l7 10a.997.997 0 0 0 1.64 0l7-10c.21-.31.24-.7.07-1.04A1 1 0 0 0 19 7m-7 9.26L6.92 9h10.16z"></path>
+                </svg>
+              </>
+            ) : undefined}
 
             <style>
               {`.animated-arrow{

@@ -5,16 +5,16 @@ import Footer from '../components/footer'
 import ForceTheme from '../components/force-theme'
 import { Box, Heading, Text, Button, Link, Image } from 'theme-ui'
 
-import orpheusWave from "../public/orpheus-wave.png"
-import buildStuff from "../public/build-stuff.png"
-import hangOut from "../public/hang-out.png"
-import makeFriends from "../public/make-friends.png"
+import orpheusWave from '../public/orpheus-wave.png'
+import buildStuff from '../public/build-stuff.png'
+import hangOut from '../public/hang-out.png'
+import makeFriends from '../public/make-friends.png'
 
 import { ChannelName } from '../components/slack/channelName'
 
 import channels from '../channels.json'
 
-import ct from "countries-and-timezones";
+import ct from 'countries-and-timezones'
 
 const GuideItem = ({ title, children, isOpen, onToggle }) => {
   const contentRef = useRef(null)
@@ -23,7 +23,7 @@ const GuideItem = ({ title, children, isOpen, onToggle }) => {
     onToggle()
   }
 
-  const handleTransitionEnd = useCallback(() => { }, [])
+  const handleTransitionEnd = useCallback(() => {}, [])
 
   return (
     <Box
@@ -133,7 +133,7 @@ const MakeFigure = (props) => {
           height: '22.5rem'
         }}
       />
-      <figcaption style={{ color: "white" }}>{imgDesc}</figcaption>
+      <figcaption style={{ color: 'white' }}>{imgDesc}</figcaption>
     </figure>
   )
 }
@@ -143,14 +143,14 @@ export default function Page() {
   const [geoLocationError, setGeoLocationError] = useState<null | string>(null)
   const [geoLocationData, setGeoLocationData] = useState<{
     country_name: string
-    country_code: string,
+    country_code: string
     channel: {
-      "channel": string,
-      "match": string
-      "type": string // it's really just "country" | "us-state" but if I use this union, TypeScript will complain
-      "url": string,
-      "id": string
-    },
+      channel: string
+      match: string
+      type: string // it's really just "country" | "us-state" but if I use this union, TypeScript will complain
+      url: string
+      id: string
+    }
   } | null>(null)
 
   const handleGuideToggle = (index) => {
@@ -158,18 +158,22 @@ export default function Page() {
   }
 
   const handleGeolocate = async () => {
-    const timezone = window.Intl?.DateTimeFormat?.().resolvedOptions?.().timeZone || null
+    const timezone =
+      window.Intl?.DateTimeFormat?.().resolvedOptions?.().timeZone || null
     const country = ct.getCountryForTimezone(timezone)
 
     if (!country) {
-      setGeoLocationError("Location not found for this timezone")
+      setGeoLocationError('Location not found for this timezone')
     }
 
-    const formattedCountryOrSomethingIDKDontAskMe = country.name.toLowerCase().replace(/[\s-]+/g, '-')
+    const formattedCountryOrSomethingIDKDontAskMe = country.name
+      .toLowerCase()
+      .replace(/[\s-]+/g, '-')
     const channel = channels.find(
       (c) =>
         c.type === 'country' &&
-        (formattedCountryOrSomethingIDKDontAskMe.includes(c.match) || c.match.includes(formattedCountryOrSomethingIDKDontAskMe))
+        (formattedCountryOrSomethingIDKDontAskMe.includes(c.match) ||
+          c.match.includes(formattedCountryOrSomethingIDKDontAskMe))
     )
     console.log(channel)
     setGeoLocationData({
@@ -193,54 +197,57 @@ export default function Page() {
             textAlign: 'left',
             position: 'relative',
             overflowX: 'hidden',
-            height: "500px"
+            height: '500px'
           }}
         >
           <Box
             sx={{
               color: 'white',
               position: 'absolute',
-              display: "flex",
-              gap: "4rem",
-              flexDirection: "column",
-              top: "50%",
-              left: "50%",
-              width: "100%",
-              height: "fit-content",
-              alignItems: "center",
-              transform: "translate(-50%, -50%)",
-            }}>
-
+              display: 'flex',
+              gap: '4rem',
+              flexDirection: 'column',
+              top: '50%',
+              left: '50%',
+              width: '100%',
+              height: 'fit-content',
+              alignItems: 'center',
+              transform: 'translate(-50%, -50%)'
+            }}
+          >
             <Text
               variant="title"
               sx={{
                 color: 'white',
                 position: 'relative',
                 display: 'block',
-                padding: "1rem"
+                padding: '1rem'
               }}
               as="h4"
-            >Join Hack Club on Slack</Text>
+            >
+              Join Hack Club on Slack
+            </Text>
             <Button
               variant="ctaLg"
               as="a"
               {...({ href: '/slides/0' } as any)}
 
               sx={{
-                position: "relative",
+                position: 'relative',
                 transformOrigin: 'center center',
-                width: "fit-content",
+                width: 'fit-content',
                 whiteSpace: 'nowrap',
-                borderRadius: "12px",
-                background: "#ec3750"
+                borderRadius: '12px',
+                background: '#ec3750'
               }}
             >
-              <Image src={orpheusWave.src}
+              <Image
+                src={orpheusWave.src}
                 sx={{
-                  position: "absolute",
-                  top: "-60px",
-                  right: "-50px",
-                  height: "120px"
+                  position: 'absolute',
+                  top: '-60px',
+                  right: '-50px',
+                  height: '120px'
                 }}
               />
               Join Hack Club
@@ -248,107 +255,135 @@ export default function Page() {
           </Box>
         </Box>
 
-        <Box sx={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr 1fr",
-          "@media only screen and (max-width: 1200px)": {
-            gridTemplateColumns: "1fr"
-          },
-          height: "fit-content",
-          paddingTop: ["1rem", "2rem"],
-          bg: 'dark',
-        }}>
-          <Box sx={{ padding: "1rem", bg: 'dark' }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr 1fr',
+            '@media only screen and (max-width: 1200px)': {
+              gridTemplateColumns: '1fr'
+            },
+            height: 'fit-content',
+            paddingTop: ['1rem', '2rem'],
+            bg: 'dark'
+          }}
+        >
+          <Box sx={{ padding: '1rem', bg: 'dark' }}>
             <Box
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
 
-                height: "100%",
-                width: "100%",
+                height: '100%',
+                width: '100%',
                 aspectRatio: {
-                  _: "1",
-                  tablet: "none"
+                  _: '1',
+                  tablet: 'none'
                 }
-              }}>
-              <Image sx={{
-                borderRadius: "12px",
-              }} src={hangOut.src} />
-              <Text sx={{
-                fontSize: "3rem",
-                fontWeight: "800",
-                color: "white"
-              }}>Hang out</Text>
+              }}
+            >
+              <Image
+                sx={{
+                  borderRadius: '12px'
+                }}
+                src={hangOut.src}
+              />
+              <Text
+                sx={{
+                  fontSize: '3rem',
+                  fontWeight: '800',
+                  color: 'white'
+                }}
+              >
+                Hang out
+              </Text>
             </Box>
           </Box>
 
-          <Box sx={{ padding: "1rem" }}>
+          <Box sx={{ padding: '1rem' }}>
             <Box
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
 
-                height: "100%",
-                width: "100%",
+                height: '100%',
+                width: '100%',
                 aspectRatio: {
-                  _: "1",
-                  tablet: "none"
+                  _: '1',
+                  tablet: 'none'
                 }
-              }}>
-
-              <Image sx={{
-                borderRadius: "12px",
-              }} src={makeFriends.src} />
-              <Text sx={{
-                fontSize: "3rem",
-                fontWeight: "800",
-                color: "white"
-              }}>Make friends</Text>
+              }}
+            >
+              <Image
+                sx={{
+                  borderRadius: '12px'
+                }}
+                src={makeFriends.src}
+              />
+              <Text
+                sx={{
+                  fontSize: '3rem',
+                  fontWeight: '800',
+                  color: 'white'
+                }}
+              >
+                Make friends
+              </Text>
             </Box>
           </Box>
 
-          <Box sx={{ padding: "1rem" }}>
+          <Box sx={{ padding: '1rem' }}>
             <Box
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
 
-                height: "100%",
-                width: "100%",
+                height: '100%',
+                width: '100%',
                 aspectRatio: {
-                  _: "1",
-                  tablet: "none"
+                  _: '1',
+                  tablet: 'none'
                 }
-              }}>
-              <Image sx={{
-                borderRadius: "12px",
-              }} src={buildStuff.src} />
-              <Text sx={{
-                fontSize: "3rem",
-                fontWeight: "800",
-                color: "white"
-              }}>Build projects</Text>
+              }}
+            >
+              <Image
+                sx={{
+                  borderRadius: '12px'
+                }}
+                src={buildStuff.src}
+              />
+              <Text
+                sx={{
+                  fontSize: '3rem',
+                  fontWeight: '800',
+                  color: 'white'
+                }}
+              >
+                Build projects
+              </Text>
             </Box>
           </Box>
         </Box>
 
         <Box
           sx={{
-            display: "grid",
-            gridTemplateColumns: ["1fr", "1fr", "1fr 1fr"],
-            paddingTop: ["0rem", "2rem"],
-            gap: ["1rem", "2rem"],
-            bg: 'dark',
-          }}>
-          <Box sx={{
-            padding: ["1rem", "2rem"],
-          }}>
+            display: 'grid',
+            gridTemplateColumns: ['1fr', '1fr', '1fr 1fr'],
+            paddingTop: ['0rem', '2rem'],
+            gap: ['1rem', '2rem'],
+            bg: 'dark'
+          }}
+        >
+          <Box
+            sx={{
+              padding: ['1rem', '2rem']
+            }}
+          >
             <Heading
               as="h2"
               sx={{
@@ -356,7 +391,7 @@ export default function Page() {
                 mb: '1.5rem',
                 lineHeight: 'tight',
                 fontWeight: 800,
-                color: "primary",
+                color: 'primary',
                 display: 'inline-block'
               }}
             >
@@ -374,7 +409,9 @@ export default function Page() {
                 guide to help you.
               </p>
               <div>
-                <Heading as="h3" sx={{ color: "white" }}>Channels</Heading>
+                <Heading as="h3" sx={{ color: 'white' }}>
+                  Channels
+                </Heading>
                 <p>
                   The best place to meet new people and have interesting
                   conversations. When you want to talk about something, you find
@@ -387,7 +424,9 @@ export default function Page() {
                 />
               </div>
               <div>
-                <Heading as="h3" sx={{ color: "white" }}>DMs</Heading>
+                <Heading as="h3" sx={{ color: 'white' }}>
+                  DMs
+                </Heading>
                 <p>
                   You can also DM individual users or groups of users. This is
                   another way to connect with members of our community!
@@ -398,12 +437,15 @@ export default function Page() {
                 />
               </div>
               <div>
-                <Heading as="h3" sx={{ color: "white" }}>Search</Heading>
+                <Heading as="h3" sx={{ color: 'white' }}>
+                  Search
+                </Heading>
                 <p>
-                  The search bar at the top of your Slack is how you find channels
-                  to join, find people to DM, and look up messages. It has so many
-                  hidden functions; for example you can search in a specific
-                  channel or DM for a specific message on a specific day!
+                  The search bar at the top of your Slack is how you find
+                  channels to join, find people to DM, and look up messages. It
+                  has so many hidden functions; for example you can search in a
+                  specific channel or DM for a specific message on a specific
+                  day!
                 </p>
                 <MakeFigure
                   imgUrl="slack-search.gif"
@@ -411,11 +453,13 @@ export default function Page() {
                 />
               </div>
               <div>
-                <Heading as="h3" sx={{ color: "white" }}>The Sidebar</Heading>
+                <Heading as="h3" sx={{ color: 'white' }}>
+                  The Sidebar
+                </Heading>
                 <p>
-                  Once you join a channel or start a DM, it lives in your sidebar.
-                  You can play around and reorganize it in the way that makes
-                  sense to you.
+                  Once you join a channel or start a DM, it lives in your
+                  sidebar. You can play around and reorganize it in the way that
+                  makes sense to you.
                 </p>
                 <div
                   style={{
@@ -462,19 +506,22 @@ export default function Page() {
                 who joined around the same time as you. This is overseen by our
                 Gardeners - teen hackers who volunteer to help new users.
                 Don&apos;t be shy: ask them a question (they don&apos;t bite.)!
-                It&apos;s also a good place to make friends with other new users,
-                and do fun things organized by the Special Activities Division.
+                It&apos;s also a good place to make friends with other new
+                users, and do fun things organized by the Special Activities
+                Division.
               </p>
-              <p>Other than your welcome channel, here are some core channels:</p>
+              <p>
+                Other than your welcome channel, here are some core channels:
+              </p>
               <p>
                 <ChannelName href="https://hackclub.enterprise.slack.com/archives/C0710J7F4U9">
                   #ysws
                 </ChannelName>{' '}
-                - At Hack Club, the #1 activity is making things! &quot;You Ship,
-                We Ship&quot; is a challenge where you make something and you get
-                a prize in return! (sounds fun right). Make what? Get what? There
-                are lots of different YSWS, offering different prizes for
-                different kinds of projects. Browse{' '}
+                - At Hack Club, the #1 activity is making things! &quot;You
+                Ship, We Ship&quot; is a challenge where you make something and
+                you get a prize in return! (sounds fun right). Make what? Get
+                what? There are lots of different YSWS, offering different
+                prizes for different kinds of projects. Browse{' '}
                 <ChannelName href="https://hackclub.enterprise.slack.com/archives/C0710J7F4U9">
                   #ysws
                 </ChannelName>{' '}
@@ -502,8 +549,8 @@ export default function Page() {
                   <ChannelName href="https://hackclub.enterprise.slack.com/archives/C01504DCLVD">
                     #scrapbook
                   </ChannelName>{' '}
-                  - A channel to show off your work in progress, and be amazed by
-                  others doing the same!
+                  - A channel to show off your work in progress, and be amazed
+                  by others doing the same!
                 </li>
               </ul>
               <ul>
@@ -537,16 +584,13 @@ export default function Page() {
                   <ChannelName href="https://hackclub.enterprise.slack.com/archives/C0266FRGV">
                     #lounge
                   </ChannelName>{' '}
-                  - A channel for general discussion. Remember to follow the code
-                  of conduct everywhere in the Slack.
+                  - A channel for general discussion. Remember to follow the
+                  code of conduct everywhere in the Slack.
                 </li>
               </ul>
               <p>
                 Want more information about Slack? Read the{' '}
-                <Link href="https://readme.hackclub.com/slack">
-                  readme
-                </Link>
-                !
+                <Link href="https://readme.hackclub.com/slack">readme</Link>!
               </p>
             </GuideItem>
 
@@ -556,15 +600,17 @@ export default function Page() {
               onToggle={() => handleGuideToggle(3)}
             >
               <p>
-                Hack Club is special, because we insist on making it that way. We
-                will hold you to higher standards than most other online spaces.
+                Hack Club is special, because we insist on making it that way.
+                We will hold you to higher standards than most other online
+                spaces.
               </p>
               <p>
                 Our{' '}
                 <Link href="https://hackclub.com/conduct/">
                   Code of Conduct
                 </Link>{' '}
-                is short because we expect you to read it, know it, and follow it.
+                is short because we expect you to read it, know it, and follow
+                it.
               </p>
               <p>
                 If you want to report misconduct, send a DM to{' '}
@@ -576,7 +622,14 @@ export default function Page() {
             </GuideItem>
           </Box>
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: ["1rem", "2rem"] }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.5rem',
+              padding: ['1rem', '2rem']
+            }}
+          >
             <Heading
               as="h2"
               sx={{
@@ -584,7 +637,7 @@ export default function Page() {
                 mb: 0,
                 lineHeight: 'tight',
                 fontWeight: 800,
-                color: "primary",
+                color: 'primary',
                 display: 'inline-block'
               }}
             >
@@ -597,33 +650,33 @@ export default function Page() {
               </ChannelName>
             </Text>
 
-            {
-              ((geoLocationError !== null) || (geoLocationData !== null)) ? (
-                <>
-                  <Text sx={{ fontSize: '1.15rem', color: 'slate' }}>
-                    Looks like you're from {geoLocationData.country_name}! Join your fellow hack clubbers in{' '}
-                    <ChannelName href={geoLocationData.channel.url}>
-                      #{geoLocationData.channel.channel}
-                    </ChannelName>
-                  </Text>
-                </>
-              ) : (
-                <>
-                  <Button onClick={handleGeolocate}
-                    sx={{
-                      borderRadius: "12px",
-                      background: "#ec3750",
-                      maxWidth: "400px",
-                      fontSize: "1.5rem",
-                      textTransform: "initial",
-                      alignSelf: "center"
-                    }}
-                  >
-                    Click me to see other Hack Clubbers from your country!
-                  </Button>
-                </>
-              )
-            }
+            {geoLocationError !== null || geoLocationData !== null ? (
+              <>
+                <Text sx={{ fontSize: '1.15rem', color: 'slate' }}>
+                  Looks like you're from {geoLocationData.country_name}! Join
+                  your fellow hack clubbers in{' '}
+                  <ChannelName href={geoLocationData.channel.url}>
+                    #{geoLocationData.channel.channel}
+                  </ChannelName>
+                </Text>
+              </>
+            ) : (
+              <>
+                <Button
+                  onClick={handleGeolocate}
+                  sx={{
+                    borderRadius: '12px',
+                    background: '#ec3750',
+                    maxWidth: '400px',
+                    fontSize: '1.5rem',
+                    textTransform: 'initial',
+                    alignSelf: 'center'
+                  }}
+                >
+                  Click me to see other Hack Clubbers from your country!
+                </Button>
+              </>
+            )}
 
             <Link
               href="/channels"
@@ -641,7 +694,7 @@ export default function Page() {
             </Link>
           </Box>
         </Box>
-      </Box >
+      </Box>
       <Footer
         dark
         sx={{

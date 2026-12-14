@@ -1,0 +1,14 @@
+{
+  "plugins": ["react", "nextjs"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "nextjs/no-img-element": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/purity": "warn",
+    "react/jsx-key": "warn",
+    "react-hooks/exhaustive-deps": "warn",
+    "no-unused-vars": "warn",
+    "no-extra-boolean-cast": "warn"
+  },
+  "ignorePatterns": [".next", "node_modules"]
+}

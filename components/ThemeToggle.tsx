@@ -1,11 +1,11 @@
-"use client";
+'use client'
 
-import { useCallback } from "react";
+import { useCallback } from 'react'
 
 export function ThemeToggle() {
   const toggle = useCallback(() => {
-    document.documentElement.classList.toggle("light");
-  }, []);
+    document.documentElement.classList.toggle('light')
+  }, [])
 
   return (
     <button
@@ -13,15 +13,15 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle theme"
       style={{
-        background: "none",
-        border: "none",
-        cursor: "pointer",
+        background: 'none',
+        border: 'none',
+        cursor: 'pointer',
         padding: 4,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "inherit",
-        lineHeight: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'inherit',
+        lineHeight: 0
       }}
     >
       <svg
@@ -45,5 +45,5 @@ export function ThemeToggle() {
         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
       </svg>
     </button>
-  );
+  )
 }

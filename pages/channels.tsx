@@ -116,14 +116,16 @@ const ChannelsPage = () => {
     })
   }, [search, filter])
 
-  const counts = useMemo(() => ({
-    all: channels.length,
-    country: channels.filter((c) => c.type === 'country').length,
-    'us-state': channels.filter((c) => c.type === 'us-state').length,
-    'indian-state': channels.filter((c) => c.type === 'indian-state').length,
-    island: channels.filter((c) => c.type === 'island').length
-
-  }), [])
+  const counts = useMemo(
+    () => ({
+      all: channels.length,
+      country: channels.filter((c) => c.type === 'country').length,
+      'us-state': channels.filter((c) => c.type === 'us-state').length,
+      'indian-state': channels.filter((c) => c.type === 'indian-state').length,
+      island: channels.filter((c) => c.type === 'island').length
+    }),
+    []
+  )
 
   return (
     <Box
@@ -146,7 +148,7 @@ const ChannelsPage = () => {
       {/* Hero */}
       <Box
         sx={{
-          bg: "dark",
+          bg: 'dark',
           pt: ['7rem', '8rem'],
           pb: ['3rem', '4rem'],
           px: ['1.5rem', '3rem'],
@@ -182,7 +184,8 @@ const ChannelsPage = () => {
             opacity: 0.75
           }}
         >
-          {channels.length} channels across {counts.country} countries &amp; {counts['us-state']} US states
+          {channels.length} channels across {counts.country} countries &amp;{' '}
+          {counts['us-state']} US states
         </Text>
       </Box>
 
@@ -226,27 +229,43 @@ const ChannelsPage = () => {
             }}
           />
           <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-            <FilterButton active={filter === 'all'} onClick={() => setFilter('all')}>
+            <FilterButton
+              active={filter === 'all'}
+              onClick={() => setFilter('all')}
+            >
               All ({counts.all})
             </FilterButton>
-            <FilterButton active={filter === 'country'} onClick={() => setFilter('country')}>
+            <FilterButton
+              active={filter === 'country'}
+              onClick={() => setFilter('country')}
+            >
               Countries ({counts.country})
             </FilterButton>
-            <FilterButton active={filter === 'us-state'} onClick={() => setFilter('us-state')}>
+            <FilterButton
+              active={filter === 'us-state'}
+              onClick={() => setFilter('us-state')}
+            >
               US States ({counts['us-state']})
             </FilterButton>
-            <FilterButton active={filter === 'island'} onClick={() => setFilter('island')}>
+            <FilterButton
+              active={filter === 'island'}
+              onClick={() => setFilter('island')}
+            >
               Islands ({counts.island})
             </FilterButton>
-            <FilterButton active={filter === 'indian-state'} onClick={() => setFilter('indian-state')}>
+            <FilterButton
+              active={filter === 'indian-state'}
+              onClick={() => setFilter('indian-state')}
+            >
               Indian States({counts['indian-state']})
             </FilterButton>
-
           </Box>
         </Box>
 
         {/* Results count */}
-        <Text sx={{ color: 'muted', fontSize: '0.9rem', mb: 3, fontWeight: 500 }}>
+        <Text
+          sx={{ color: 'muted', fontSize: '0.9rem', mb: 3, fontWeight: 500 }}
+        >
           {filtered.length === 0
             ? 'No channels found'
             : `Showing ${filtered.length} channel${filtered.length !== 1 ? 's' : ''}`}
